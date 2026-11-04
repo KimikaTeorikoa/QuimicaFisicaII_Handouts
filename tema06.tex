@@ -5,12 +5,11 @@
 \usepackage[spanish, es-tabla]{babel}
 \usepackage{amsmath}
 \usepackage{qf2}
-\newtheorem{theorem}{Postulado}
 
 % Set up the images/graphics package
 \usepackage{graphicx}
 \setkeys{Gin}{width=\linewidth,totalheight=\textheight,keepaspectratio}
-\graphicspath{{graphics/}}
+\graphicspath{{figs/}{figs/retratos/}{graphics/}}
 
 \title[Química Física II: Tema 6 - Métodos Aproximados]{
 Tema 6: Métodos Aproximados}
@@ -32,18 +31,24 @@ Tema 6: Métodos Aproximados}
 % Small sections of multiple columns
 \usepackage{multicol}
 
-% Provides paragraphs of dummy text
-\usepackage{lipsum}
+% Retratos históricos en el margen. Todas las imágenes son de dominio
+% público y proceden de Wikimedia Commons; la procedencia completa está en
+% figs/retratos/CREDITOS.md.
+%
+% Es un marginfigure SIN \caption: así no consume números de figura y no
+% desplaza los \ref existentes. El % tras el corchete no es opcional (sin él
+% la imagen se sale del margen). El razonamiento completo está comentado en
+% el preámbulo de tema01.tex.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 
-% These commands are used to pretty-print LaTeX commands
-\newcommand{\doccmd}[1]{\texttt{\textbackslash#1}}% command name -- adds backslash automatically
-\newcommand{\docopt}[1]{\ensuremath{\langle}\textrm{\textit{#1}}\ensuremath{\rangle}}% optional command argument
-\newcommand{\docarg}[1]{\textrm{\textit{#1}}}% (required) command argument
-\newenvironment{docspec}{\begin{quote}\noindent}{\end{quote}}% command specification environment
-\newcommand{\docenv}[1]{\textsf{#1}}% environment name
-\newcommand{\docpkg}[1]{\texttt{#1}}% package name
-\newcommand{\doccls}[1]{\texttt{#1}}% document class name
-\newcommand{\docclsopt}[1]{\texttt{#1}}% document class option name
+\newcommand{\retrato}[2]{%
+  \begin{marginfigure}[\baselineskip]%
+    \includegraphics[width=\linewidth]{#1}\par
+    \vspace{0.4ex}{\footnotesize #2}\par
+    \vspace*{\baselineskip}
+  \end{marginfigure}}
 
 \begin{document}
 
@@ -52,7 +57,7 @@ Tema 6: Métodos Aproximados}
 \begin{abstract}
 \noindent Como comentamos en el Tema anterior, la ecuación de 
 Schrödinger sólo se puede resolver de manera exacta 
-para átomos mono-electrónicos. Cuando un sistema tiene 
+para átomos monoelectrónicos. Cuando un sistema tiene 
 dos o más electrones es necesario recurrir
 a métodos aproximados, que son principalmente dos: el
 método variacional y los métodos perturbativos. 
@@ -66,7 +71,7 @@ Sea $\hat{H}$ el operador de Hamilton y $\psi$ una función
 de onda arbitraria que utilizamos para definir un sistema, 
 el \textbf{teorema variacional} nos dice que el valor 
 esperado de la energía al aplicar el operador
-sobre la función es siempre superior a la verdadera 
+sobre la función es siempre mayor o igual que la verdadera 
 energía del estado fundamental ($E_0$). Matemáticamente, 
 podemos escribir este teorema de la siguiente forma:
 \begin{equation}
@@ -92,7 +97,7 @@ de onda. Este principio es la base de todos los métodos modernos
 de  cálculo de estructura electrónica.
 
 Supongamos que partimos de las funciones $\{\psi_k\}$
-que son funciones propias del hamiltoniano , de tal manera que
+que son funciones propias del hamiltoniano, de tal manera que
 a cada una de las funciones de onda corresponde un valor propio
 para la energía,
 $\hat{H}\psi_k=E_k\psi_k$. Supongamos asimismo que este conjunto
@@ -110,6 +115,17 @@ y la energía correspondiente a ese estado será
     \frac{\sum_ic_i^\star c_iE_{i}}{\sum_ic_i^\star c_i}
 \end{split}
 \end{equation}
+Si restamos $E_0$ a ambos lados de esta ecuación obtenemos
+\begin{equation}
+    E-E_0=\frac{\sum_ic_i^\star c_i(E_i-E_0)}{\sum_ic_i^\star c_i}\geq 0
+\end{equation}
+ya que $E_i\geq E_0$ para todos los estados y los productos
+$c_i^\star c_i=|c_i|^2$ nunca son negativos. Queda así
+demostrada la Ecuación \ref{eq:evar}. La igualdad sólo se
+cumple cuando todos los coeficientes de los estados con
+$E_i>E_0$ son nulos, es decir, cuando la función de prueba
+es la del estado fundamental.
+
 A partir del teorema variacional podemos utilizar dos tipos
 de técnicas aproximadas: el método variacional simple y el 
 método de variaciones lineal.
@@ -133,53 +149,68 @@ la función real son los siguientes:
     estado fundamental.
 \end{enumerate}
 
-%Usaremos como ejemplo el caso del oscilador armónico, que 
-%hemos resuelto de manera exacta en el Tema 3. Para describir
-%el estado fundamental de este sistema, con hamiltoniano
-%\begin{equation}
-%    \hat{H}=-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + 
-%    \frac{1}{2}kx^2
-%\end{equation}
-%podemos usar como función de prueba la función
-%\begin{equation}
-% \phi=\cos\lambda x   
-%\end{equation}
-%con $-\frac{\pi}{2\lambda}<x<\frac{\pi}{2\lambda}$. En
-%este ejemplo, $\lambda$ es el parámetro variacional. 
-%Dada la definición de la integral variacional (Ecuación 
-%\ref{eq:evar}), los pasos para encontrar los valores de 
-%$\lambda$ que minimizan la energía serán:
-%\begin{enumerate}
-%    \item Resolver la integral del denominador y el numerador:
-%    operamos por separado la parte correspondiente al numerador 
-%    y la energía potencial ($\hat{V}=1/2k\hat{x}^2$) y cinética 
-%    ($\hat{K}$).
-%    \begin{align}
-%    & \int{\phi^\star\phi d\tau } = \frac{\pi}{2\lambda} \\
-%    & \int{\phi^\star\hat{x}^2\phi d\tau} =  \frac{\pi^3}{24\lambda^3}-\frac{\pi}{4\lambda^3} \\
-%    & \int{\phi^\star\hat{K}\phi d\tau}
-%    =\frac{\lambda^2\hbar^2}{2m}\int{\phi^\star\phi d\tau}
-%    \end{align}
-%    Por tanto, la energía en función del parámetro $\lambda$ es
-%    \begin{equation}
-%        E(\lambda) = \frac{\lambda^2\hbar^2}{2m} + \frac{k}{\lambda^2}\bigg(\frac{\pi^2}{24}-\frac{1}{4}\bigg)
-%    \end{equation}
-%
-%    \item Minimizar $E$ con respecto a $\lambda$
-%    \begin{equation}
-%        \frac{dE}{d\lambda} = 0 \Rightarrow 
-%        \lambda^2_{min}=\frac{2^{1/2}}{\hbar}k^{1/2}m^{1/2}\bigg(\frac{\pi^2}{24}-\frac{1}{4}\bigg)^{1/2}
-%    \end{equation}
-%    
-%    \item Calcular la energía para la mejor aproximación al
-%    estado fundamental.
-%    \begin{equation}
-%        E(\lambda_{min})=1.14\frac{1}{2}\hbar\sqrt{\frac{k}{m}}
-%    \end{equation}
-%    En este ejemplo, dado que la energía del oscilador armónico
-%    es $1/2\hbar\omega$ estamos sobreestimando la energía en un
-%    14 \%.
-%\end{enumerate}
+Usaremos como ejemplo el caso del oscilador armónico, que
+hemos resuelto de manera exacta en el Tema 3. Para describir
+el estado fundamental de este sistema, con hamiltoniano
+\begin{equation}
+    \hat{H}=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2} +
+    \frac{1}{2}kx^2
+\end{equation}
+podemos usar como función de prueba
+\begin{equation}
+ \phi=\cos\lambda x
+\end{equation}
+con $-\frac{\pi}{2\lambda}\leq x\leq\frac{\pi}{2\lambda}$ y
+$\phi=0$ fuera de este intervalo. En
+este ejemplo, $\lambda$ es el parámetro variacional.
+Dada la definición de la integral variacional (Ecuación
+\ref{eq:evar}), los pasos para encontrar el valor de
+$\lambda$ que minimiza la energía serán:
+\begin{enumerate}
+    \item Resolver las integrales del denominador y del numerador.
+    En el numerador tratamos por separado la energía potencial,
+    $\hat{V}=\frac{1}{2}k\hat{x}^2$, y la cinética, $\hat{K}$:
+    \begin{align}
+    & \int{\phi^\star\phi\, d\tau } = \frac{\pi}{2\lambda} \\
+    & \int{\phi^\star\hat{x}^2\phi\, d\tau} =  \frac{\pi^3}{24\lambda^3}-\frac{\pi}{4\lambda^3} \\
+    & \int{\phi^\star\hat{K}\phi\, d\tau}
+    =\frac{\lambda^2\hbar^2}{2m}\int{\phi^\star\phi\, d\tau}
+    \end{align}
+    donde en la última integral hemos usado que
+    $d^2\phi/dx^2=-\lambda^2\phi$.
+    Por tanto, la energía en función del parámetro $\lambda$ es
+    \begin{equation}
+        E(\lambda) = \frac{\lambda^2\hbar^2}{2m} + \frac{k}{\lambda^2}\bigg(\frac{\pi^2}{24}-\frac{1}{4}\bigg)
+        \label{eq:E_lambda}
+    \end{equation}
+
+    \item Minimizar $E$ con respecto a $\lambda$
+    \begin{equation}
+        \frac{dE}{d\lambda} = 0 \Rightarrow
+        \lambda^2_\mathrm{min}=\frac{2^{1/2}}{\hbar}k^{1/2}m^{1/2}\bigg(\frac{\pi^2}{24}-\frac{1}{4}\bigg)^{1/2}
+    \end{equation}
+
+    \item Calcular la energía para la mejor aproximación al
+    estado fundamental.
+    \begin{equation}
+        E(\lambda_\mathrm{min})=1.136\times\frac{1}{2}\hbar\sqrt{\frac{k}{m}}
+    \end{equation}
+    Dado que la energía exacta del estado fundamental del
+    oscilador armónico es $\frac{1}{2}\hbar\omega$, con
+    $\omega=(k/m)^{1/2}$, estamos sobrestimando la energía en un
+    13.6\,\%, tal y como exige el teorema variacional
+    (Figura \ref{fig:oscilador_variacional}).
+\end{enumerate}
+
+\begin{figure}[!htb]
+    \includegraphics{variacional_oscilador_E-lambda_v1.pdf}
+    \caption{Energía variacional del oscilador armónico con la
+    función de prueba $\phi=\cos\lambda x$ (Ecuación
+    \protect\ref{eq:E_lambda}), en unidades $\hbar=m=k=1$. El
+    mínimo queda un 13.6\,\% por encima de la energía exacta,
+    $\frac{1}{2}\hbar\omega$ (línea discontinua).}
+    \label{fig:oscilador_variacional}
+\end{figure}
 
 \subsection{El método de variaciones lineal}
 Supongamos ahora que nuestra función de prueba es una
@@ -204,7 +235,7 @@ coeficientes $c_k$
     E=\frac{\sum_{j=1}^N\sum_{i=1}^Nc_jc_iH_{ji}}{\sum_{j=1}^N\sum_{i=1}^N c_j c_iS_{ji}}
 \end{equation}
 donde estamos usando la \textbf{integral de solapamiento}
-$S_{ji}=\int \varphi^\star\varphi d\tau=S^\star_{ij}=S_{ij}$.
+$S_{ji}=\int \varphi_j^\star\varphi_i d\tau=S^\star_{ij}=S_{ij}$.
 Reorganizando los términos de esta expresión podemos obtener 
 \begin{equation}
     E\sum_{j=1}^N\sum_{i=1}^N c_j c_iS_{ji}=\sum_{j=1}^N\sum_{i=1}^Nc_jc_iH_{ji}
@@ -235,7 +266,7 @@ Si desarrollamos la integral variacional, obtenemos lo siguiente
     c_2^2\int\phi_2\phi_2 d\tau  +
     2c_1c_2\int\phi_1\phi_2 d\tau} = \\
     & = \frac{c_1^2H_{11} + c_2^2H_{22} + 2c_1c_2H_{12}}
-    {c_1^2 + c_2^2 + 2c_1c_2S_{12}}
+    {c_1^2S_{11} + c_2^2S_{22} + 2c_1c_2S_{12}}
     \end{split}
 \end{equation}
 Podemos reorganizar esta ecuación para la energía como
@@ -249,7 +280,7 @@ la Ecuación \ref{eq:var_deriv} pasa a ser
     \frac{\partial E}{\partial c_1}&=0       & \frac{\partial E}{\partial c_2}&=0
 \end{align}
 Podemos por tanto derivar la Ecuación \ref{eq:var_exp}
-con respecto a $c_1$ y $c_2$, y así obtenener
+con respecto a $c_1$ y $c_2$, y así obtener
 \begin{align}
  E(2c_1S_{11} +2c_2S_{12})    &=2c_1H_{11} +2c_2H_{12} \label{eq:seq1}\\
  E(2c_2S_{22} +2c_1S_{12})    &=2c_2H_{22} +2c_1H_{12}
@@ -288,6 +319,48 @@ del estado fundamental. A partir de la energía, y usando
 las Ecuaciones \ref{eq:seq1} y \ref{eq:seq2} podemos
 encontrar los coeficientes $c_1$ y $c_2$ que permiten
 recuperar la función de onda variacional.
+
+En el caso más sencillo, con funciones ortonormales
+($S_{11}=S_{22}=1$, $S_{12}=0$), las dos raíces del
+determinante secular son
+\begin{equation}
+    E_\pm=\frac{H_{11}+H_{22}}{2}\pm
+    \sqrt{\bigg(\frac{H_{11}-H_{22}}{2}\bigg)^2+H_{12}^2}
+\end{equation}
+La Figura \ref{fig:dos_niveles} muestra cómo varían con el
+acoplamiento $H_{12}$: la solución $E_-$ queda siempre por
+debajo de la menor de las energías $H_{11}$ y $H_{22}$, de modo
+que la combinación lineal mejora la descripción que da cada
+función por separado.
+
+Conviene no leer esta figura como si el acoplamiento fuera
+un parámetro que podemos aumentar a voluntad para bajar la
+energía. Los únicos parámetros variacionales son $c_1$ y
+$c_2$; las integrales $H_{11}$, $H_{22}$ y $H_{12}$ quedan
+fijadas en cuanto elegimos el hamiltoniano y las funciones de
+base, de modo que cada valor de $|H_{12}|$ en la figura
+corresponde a un sistema distinto. Para un hamiltoniano dado,
+el propio principio variacional limita el acoplamiento. Para
+cualquier combinación $\psi=c_1\phi_1+c_2\phi_2$ se cumple
+$\mbox{$\int\psi^\star(\hat{H}-E_0)\psi\, d\tau\geq 0$}$, y
+eso exige que
+\[
+    H_{12}^2\leq (H_{11}-E_0)(H_{22}-E_0)
+\]
+que es precisamente la condición $E_-\geq E_0$. La combinación
+lineal baja la energía, pero nunca por debajo de la energía
+exacta del estado fundamental.
+
+\begin{figure}[!htb]
+    \includegraphics{secular_dos-niveles_v1.pdf}
+    \caption{Raíces del determinante secular $2\times2$ con
+    funciones ortonormales en función del acoplamiento
+    $|H_{12}|$, para $H_{11}=-1$ y $H_{22}=1$ (unidades
+    arbitrarias). Al aumentar el acoplamiento, $E_-$ baja por
+    debajo de $H_{11}$ y $E_+$ sube por encima de $H_{22}$: los
+    niveles se repelen.}
+    \label{fig:dos_niveles}
+\end{figure}
 
 \section{Los métodos perturbativos}
 Otra posibilidad es que nos enfrentemos a un problema 
@@ -333,12 +406,12 @@ expresión del hamiltoniano en función de los términos de las Ecuaciones
 \ref{eq:H_pert}, \ref{eq:psi_pert} y \ref{eq:E_pert}:
 \begin{equation}
 \begin{split}
-    \hat{H}\psi =& (\hat{H}^{(0)} + \lambda \hat{H}^{(1)} + ...)(\psi^{(0)} + \lambda\psi^{(1)} +  + \lambda\psi^{(2)} + ...) = \\
+    \hat{H}\psi =& (\hat{H}^{(0)} + \lambda \hat{H}^{(1)} + ...)(\psi^{(0)} + \lambda\psi^{(1)} + \lambda^2\psi^{(2)} + ...) = \\
     =& \hat{H}^{(0)}\psi^{(0)} + 
     \lambda (\hat{H}^{(1)}\psi^{(0)} + \hat{H}^{(0)}\psi^{(1)}) + \\ 
-    &+ \lambda^2 (\hat{H}^{(2)}\psi^{(0)} + \hat{H}^{(1)}\psi^{(1)} + \hat{H}^{(2)}\psi^{(0)} ) =  \\
+    &+ \lambda^2 (\hat{H}^{(1)}\psi^{(1)} + \hat{H}^{(0)}\psi^{(2)}) =  \\
     =& E^{(0)}\psi^{(0)} + \lambda (E^{(1)}\psi^{(0)} + E^{(0)}\psi^{(1)}) + \\
-    &+ \lambda^2 (E^{(2)}\psi^{(0)} + E^{(1)}\psi^{(1)} + E^{(2)}\psi^{(0)})
+    &+ \lambda^2 (E^{(2)}\psi^{(0)} + E^{(1)}\psi^{(1)} + E^{(0)}\psi^{(2)})
 \end{split}
 \end{equation}
 Podemos agrupar los términos en esta ecuación en función del
@@ -357,11 +430,11 @@ con la función de onda del estado fundamental, $\psi_0$. La Ecuación
 \begin{equation}
     \hat{H}^{(0)}\psi_0^{(0)} = E_0^{(0)}\psi_0^{(0)}
 \end{equation}
-donde tenemos la energía y la función de onda conocidas. La segunda ecuación
-, correspondiente al exponente $\lambda^1$ (Ec. \ref{eq:HE_pert1}), 
+donde tenemos la energía y la función de onda conocidas. La segunda ecuación,
+correspondiente al exponente $\lambda^1$ (Ec. \ref{eq:HE_pert1}), 
 es 
 \begin{equation}
-    \hat{H}^{(1)}\psi_0^{(0)} + \hat{H}^{(1)}\psi_0^{(1)} = 
+    \hat{H}^{(1)}\psi_0^{(0)} + \hat{H}^{(0)}\psi_0^{(1)} = 
     E_0^{(0)}\psi_0^{(1)} + E_0^{(1)}\psi_0^{(0)}
 \end{equation}
 Podemos expresar la perturbación de la función de onda $\psi_0^{(1)}$ 
@@ -372,12 +445,12 @@ dentro de la expresión anterior, obtenemos
     \hat{H}^{(1)}\psi_0^{(0)} + \sum_nc_n\hat{H}^{(0)}\psi_n^{(0)} = 
     \sum_nc_nE_0^{(0)}\psi_n^{(0)} + E_0^{(1)}\psi_0^{(0)}
 \end{equation}
-Si multiplicamos esta ecuación por la izquierda por $\psi_0^{(0)}^\star$
+Si multiplicamos esta ecuación por la izquierda por ${\psi_0^{(0)}}^\star$
 e integramos llegamos a
 \begin{equation}
 \begin{split}
-  \int \psi_0^{(0)}^\star \hat{H}^{(1)}\psi_0^{(0)}d\tau +  \sum_nc_n\int \psi_0^{(0)}^\star\hat{H}^{(0)}\psi_n^{(0)}d\tau = \\
-    = \sum_nc_nE_0^{(0)}\int \psi_0^{(0)}^\star\psi_n^{(0)}d\tau + \int \psi_0^{(0)}^\star E_0^{(1)}\psi_0^{(0)}d\tau
+  \int {\psi_0^{(0)}}^\star \hat{H}^{(1)}\psi_0^{(0)}d\tau +  \sum_nc_n\int {\psi_0^{(0)}}^\star\hat{H}^{(0)}\psi_n^{(0)}d\tau = \\
+    = \sum_nc_nE_0^{(0)}\int {\psi_0^{(0)}}^\star\psi_n^{(0)}d\tau + \int {\psi_0^{(0)}}^\star E_0^{(1)}\psi_0^{(0)}d\tau
 \end{split}
 \end{equation}
 Dada la condición de ortonormalidad, el segundo término a la izquierda de
@@ -387,24 +460,24 @@ $E_0^{(1)}$. De este modo llegamos a una expresión compacta para el
 valor promedio de la perturbación que obtenemos a partir de la función 
 de onda sin perturbar
 \begin{equation}
-    E_0^{(1)}= \int \psi_0^{(0)}^\star \hat{H}^{(1)}\psi_0^{(0)}d\tau 
+    E_0^{(1)}= \int {\psi_0^{(0)}}^\star \hat{H}^{(1)}\psi_0^{(0)}d\tau 
 \end{equation}
 
 Haciendo otra manipulación, podemos obtener los valores de los 
 coeficientes $c_k$ de la combinación lineal. Si multiplicamos la
-Ecuación \ref{eq:HE_pert1} por $\psi_k^{(0)}^\star$ para $k\neq 0$,
+Ecuación \ref{eq:HE_pert1} por ${\psi_k^{(0)}}^\star$ para $k\neq 0$,
 obtenemos
 \begin{equation}
     \begin{split}
-        \int \psi_k^{(0)}^\star \hat{H}^{(1)}\psi_0^{(0)}d\tau +  \sum_nc_n\int \psi_k^{(0)}^\star\hat{H}^{(0)}\psi_n^{(0)}d\tau = \\
-    = \sum_nc_nE_0^{(0)}\int \psi_k^{(0)}^\star\psi_n^{(0)}d\tau + \int \psi_k^{(0)}^\star E_0^{(1)}\psi_0^{(0)}d\tau
+        \int {\psi_k^{(0)}}^\star \hat{H}^{(1)}\psi_0^{(0)}d\tau +  \sum_nc_n\int {\psi_k^{(0)}}^\star\hat{H}^{(0)}\psi_n^{(0)}d\tau = \\
+    = \sum_nc_nE_0^{(0)}\int {\psi_k^{(0)}}^\star\psi_n^{(0)}d\tau + \int {\psi_k^{(0)}}^\star E_0^{(1)}\psi_0^{(0)}d\tau
     \end{split}
 \end{equation}
 Esta expresión se puede simplificar usando las condiciones de
 ortogonalidad y normalización de las funciones de onda 
 $\{\psi_n^{(0)}\}$ para alcanzar la siguiente ecuación:
 \begin{equation}
-    c_k=-\frac{\int \psi_k^{(0)}\hat{H}^{(1)}\psi_0^{(0)}}{E_k^{(0)} - E_0^{(0)}}
+    c_k=-\frac{\int {\psi_k^{(0)}}^\star\hat{H}^{(1)}\psi_0^{(0)}d\tau}{E_k^{(0)} - E_0^{(0)}}
 \end{equation}
 
 Finalmente, aunque no haremos esta derivación de manera explícita,
@@ -412,85 +485,26 @@ a partir de los términos correspondientes a $\lambda^2$
 podemos derivar la expresión para la corrección de segundo orden de
 la energía
 \begin{equation}
-    E_0^{(2)} = \sum_{n\neq 0}\frac{|\int\psi_n^{(0)}^\star\hat{H}^{(1)}\psi_0^{(0)}d\tau|^2}{E_0^{(0)} - E_n^{(0)}} = 
+    E_0^{(2)} = \sum_{n\neq 0}\frac{|\int{\psi_n^{(0)}}^\star\hat{H}^{(1)}\psi_0^{(0)}d\tau|^2}{E_0^{(0)} - E_n^{(0)}} = 
     \sum_{n\neq 0}\frac{|H_{n0}^{(1)}|^2}{E_0^{(0)} - E_n^{(0)}}
 \end{equation}
 
-%\section{Método de Rayleigh-Schrödinger}
-%Este método permite obtener $\psi^{(i)}_k$ como combinación 
-%lineal de las funciones funciones propias sin 
-%perturbar del hamiltoniano $\hat{H}^{(0)}$ (funciones de orden cero ):
-%\begin{equation}
-%    \psi_k^{(i)} = \sum_{j=0}^\infty \psi_j^{(0)}c_{kj}^{(i)}
-%\end{equation}
-%El subíndice $k$ en $c_{kj}^{(i)}$ representa el estado estacionario
-%que tratamos de corregir, $(i)$ es el orden de la perturbación y $j$
-%las funciones de orden cero para todos los estados estacionarios.
-%Sustituyendo la expresión para la función de onda en la Ecuación
-%\ref{eq:H_pert} obtenemos
-%\begin{equation}
-%    \sum c_{kj}(\hat{H}^{(0)}-E_k^{(0)})=
-%    -(\hat{H}^{(1)}-E_k^{(1)}))\psi_k^{(0)}
-%\end{equation}
-%Hay dos casos a considerar.
-%\begin{enumerate}
-%    \item Caso en el que $n=k$:
-%    \begin{equation}
-%        E_n^{(1)} = \int \psi_n^{(0)}^\star \hat{H}^{(1)}\psi_n^{(0)} d\tau
-%    \end{equation}
-%    En este caso la corrección de primer orden se obtiene promediando
-%    la perturbación $\hat{H}^{(1)}$ sobre las correspondientes
-%    funciones de onda sin perturbar. Para evaluar la corrección de 
-%    primer orden a la energía basta con conocer la función de onda
-%    sin perturbar. Por tanto, la calcularemos usando la 
-%    expresión
-%    \begin{equation}
-%        E_n\simeq E_n^{(0)} +  E_n^{(1)} = E_n^{(0)} +  \int \psi_n^{(0)}^\star \hat{H}^{(1)}\psi_n^{(0)} d\tau
-%    \end{equation}
-%
-%    \item Caso en el que $n\neq k$: 
-%    \begin{equation}
-%        c_{kn} = -\frac{\int \psi_n^{(0)}^\star {\hat{H}}^{(1)}\psi_k^{(0)} d\tau}
-%        {E_k^{(0)} - E_n^{(0)}}
-%    \end{equation}
-%    En este caso los coeficicentes $c_{kn}$ se calculan usando esta
-%    ecuación. Para corregir a primer orden la energía de un estado
-%    sólo necesitamos evaluar $\hat{H}^{(1)}$ en este estado y
-%    conocer la función de onda sin perturbar. Las correcciones
-%    se vuelven más y más complicadas al aumentar el orden de la
-%    perturbación.
-%\end{enumerate}
-%Las ecuaciones que hemos introducido proporcionan la 
-%siguiente expresión para la corrección de primer 
-%orden de la función de onda:
-%\begin{equation}
-%    \psi_{k}^{(1)} = \sum_{n\neq k}\frac{\int {\psi_n^{(0)}}^\star \hat{H}^{(1)}\psi_k^{(0)} d\tau}{E_k^{(0)} - E_n^{(0)}}
-%\end{equation}
-%Haciendo $\lambda=1$ usando solamente la corrección de primer orden de la
-%función de onda obtenemos como aproximación a la función de onda 
-%perturbada
-%\begin{equation}
-%    \psi_k = \psi_k^{(0)} +  
-%    \sum_{n\neq k}\frac{\int {\psi_n^{(0)}}^\star\hat{H}^{(1)}\psi_k^{(0)} d\tau}
-%    {E_k^{(0)} - E_n^{(0)}}\psi_n^{(0)}
-%\end{equation}
-
-\subsection{Soluciones variacional y perturbativa del átomo del Helio}
+\section{Soluciones variacional y perturbativa del átomo de helio}
 En el próximo tema estudiaremos de manera sistemática 
 los átomos polielectrónicos. Sin embargo, para ver cómo 
 podemos utilizar los métodos aproximados que hemos introducido
 aquí para resolver
 problemas realistas, veremos su aplicación al
-átomo de Helio, el más sencillo de los sistemas que
+átomo de helio, el más sencillo de los sistemas que
 implican más de dos partículas. 
 
 Bajo la aproximación de masa
 nuclear infinita ($m_N/m_e\rightarrow \infty$)
-el hamiltoniano para el átomo de Helio es
+el hamiltoniano para el átomo de helio es
 \begin{equation}
-    \hat{H} = -\frac{\hbar^2}{2m_{e1}}\nabla^2_1 
+    \hat{H} = -\frac{\hbar^2}{2m_e}\nabla^2_1 
     - \frac{2e^2}{4\pi\varepsilon_0r_1} 
-    -\frac{\hbar^2}{2m_{e2}}\nabla^2_2 
+    -\frac{\hbar^2}{2m_e}\nabla^2_2 
     - \frac{2e^2}{4\pi\varepsilon_0r_2} 
             + \frac{e^2}{4\pi\varepsilon_0r_{12}}
 \end{equation}
@@ -521,15 +535,28 @@ entonces la energía será, simplemente
 \begin{equation}
     E = E_1 + E_2 
 \end{equation}
-En el caso del Helio, nuestra estimación de la energía
-como suma de dos átomos hidrogenoides, sería -4$E_h$, 
-donde $E_h$ es la energía del estado fundamental
-del átomo de hidrógeno (i.e.
-$E_h=m_ee^4/(16\pi^2\varepsilon_0^2\hbar^2$). El valor 
-experimental es solo -2.903$E_h$, con lo cual esta aproximación
-claramente sobrestima la estabilidad del Helio, como
+En el caso del helio, nuestra estimación de la energía
+como suma de dos átomos hidrogenoides, sería $-4\,E_h$, 
+donde $E_h=m_ee^4/(16\pi^2\varepsilon_0^2\hbar^2)$ es la
+unidad atómica de energía, el \textbf{hartree}
+(la energía del estado fundamental del átomo de hidrógeno
+es $-\tfrac{1}{2}E_h$). El valor 
+experimental es solo $-2.903\,E_h$, con lo cual esta aproximación
+claramente sobrestima la estabilidad del helio, como
 esperábamos al ignorar la interacción repulsiva
 de los dos electrones.
+
+\begin{figure*}[!htb]
+    \includegraphics{helio_variacional-zeta_v1.pdf}
+    \caption{Izquierda: energía variacional del helio,
+    $E(\zeta)=(\zeta^2-\frac{27}{8}\zeta)E_h$. El mínimo, en
+    $\zeta=27/16$, queda por encima del valor experimental (línea
+    discontinua). Derecha: distribución radial
+    $P(r)=4\pi r^2|\psi_\mathrm{1s}|^2$ para tres valores de
+    $\zeta$. El apantallamiento ($\zeta<2$) expande el orbital
+    con respecto al de una carga nuclear $Z=2$.}
+    \label{fig:helio_zeta}
+\end{figure*}
 
 Usando el método variacional simple, podemos intentar mejorar 
 esta aproximación. Para ello, podemos usar como funciones
@@ -541,34 +568,44 @@ de prueba expresiones del tipo
 donde ahora los orbitales atómicos dependen de un 
 parámetro variacional, $\zeta$
 \begin{equation}
-    \psi_\mathrm{1s}(r_j)=\bigg(\frac{\zeta^3}{\pi a_0}\bigg)^{1/2}e^{-\zeta r_j/a_0}
+    \psi_\mathrm{1s}(r_j)=\bigg(\frac{\zeta^3}{\pi a_0^3}\bigg)^{1/2}e^{-\zeta r_j/a_0}
 \end{equation}
 Usando la expresión de la Ecuación \ref{eq:varphi} y el 
 hamiltoniano podemos obtener la energía en función de $\zeta$,
-$E(\zeta)=\frac{m_ee^4}{16\pi^2\epsilon_0^2\hbar^2}$.
+$E(\zeta)=\left(\zeta^2-\tfrac{27}{8}\zeta\right)E_h$.
 De acuerdo con el método variacional simple, la mejor aproximación
 corresponderá al valor de $\zeta$ que minimice la energía, donde
-$dE/d\zeta=0$. Realizando este cálculo, el valor de la energía
-resultante es -2.848$E_h$, mucho más próximo al valor 
-experimental de -2.903$E_h$. Vemos así que el uso de una
+$dE/d\zeta=0$, es decir, $\zeta=27/16$. El valor de la energía
+resultante es $-2.848\,E_h$, mucho más próximo al valor 
+experimental de $-2.903\,E_h$. Vemos así que el uso de una
 función de prueba es enormemente provechoso para aproximar
 la energía. Además, la solución resultante tiene significado
 físico: el valor óptimo para $\zeta$ es 1.69, un valor algo
 inferior a 2, que refleja el apantallamiento de la carga del
-núcleo del átomo de Helio por parte de los electrones. 
+núcleo del átomo de helio por parte de los electrones
+(Figura \ref{fig:helio_zeta}).
 
 Hay muchas otras funciones que pueden usarse como función de
 prueba para intentar mejorar esta solución, entre las cuales
 son particularmente populares los \textbf{orbitales de tipo Slater},
 descritos como
 \begin{equation}
-    S_{nlm}(r, \theta, \phi)=N_{nl}r^{n-1}e^{-\zeta r}Y_l^{ml}(\theta, \phi)
+    S_{nlm}(r, \theta, \phi)=N_{nl}r^{n-1}e^{-\zeta r}Y_l^{m_l}(\theta, \phi)
 \end{equation}
-Aquí, $N_{nl}$ es la constante de normalización y $Y_l^{ml}(\theta, \phi)$ son los armónicos esféricos.
+Aquí, $N_{nl}$ es la constante de normalización y $Y_l^{m_l}(\theta, \phi)$ son los armónicos esféricos.
+
+\begin{figure}[!htb]
+    \includegraphics{helio_comparacion-metodos_v1.pdf}
+    \caption{Energía del estado fundamental del helio según las
+    distintas aproximaciones. La línea
+    discontinua marca el valor experimental.}
+    \label{fig:helio_metodos}
+\end{figure}
 
 Finalmente, también podemos usar el método perturbativo para
-abordar el problema que presenta el átomo de Helio. En este caso, 
-definimos $\hat{H}^{(0)}$ como el hamiltoniano para un solo electrón, 
+abordar el problema que presenta el átomo de helio. En este caso, 
+definimos $\hat{H}^{(0)}=\hat{H}_1+\hat{H}_2$, la suma de los
+hamiltonianos hidrogenoides ($Z=2$) de los dos electrones, 
 mientras que la perturbación $\hat{H}^{(1)}$ corresponderá a la
 repulsión interelectrónica, 
 \begin{equation}
@@ -577,48 +614,18 @@ repulsión interelectrónica,
 En este caso, podemos evaluar la perturbación de primer orden usando
 la integral
 \begin{equation}
-E^{(1)}=\frac{e^2}{4\pi \epsilon_0}\int\int d\mathbf{r}_1d\mathbf{r}_2\psi_{1s}^\star(\mathbf{r}_1)\psi_{1s}^\star(\mathbf{r}_2)\frac{1}{r_{12}}\psi_{1s}(\mathbf{r}_1)\psi_{1s}(\mathbf{r}_2)
+E^{(1)}=\frac{e^2}{4\pi \varepsilon_0}\int\int d\mathbf{r}_1d\mathbf{r}_2\psi_{1s}^\star(\mathbf{r}_1)\psi_{1s}^\star(\mathbf{r}_2)\frac{1}{r_{12}}\psi_{1s}(\mathbf{r}_1)\psi_{1s}(\mathbf{r}_2)
 \end{equation}
 Para poder realizar esta integral con 
 respecto a $\mathbf{r}_1$ y $\mathbf{r}_2$, debemos sustituir 
-$r_{12}=(r_1+r_2-2r_1r_2\cos\theta)^{1/2}$
+$r_{12}=(r_1^2+r_2^2-2r_1r_2\cos\theta)^{1/2}$, donde $\theta$ es
+el ángulo que forman $\mathbf{r}_1$ y $\mathbf{r}_2$.
 La estimación usando la perturbación de primer orden para la energía
-calculada con este método es -2.75$E_h$, e incluyendo los 
-términos de segundo orden, es -2.908$E_h$. Así, vemos que también 
-el método perturbativo pueden proporcionar 
+calculada con este método es $-2.75\,E_h$, e incluyendo los 
+términos de segundo orden, es $-2.908\,E_h$. Así, vemos que también 
+el método perturbativo puede proporcionar 
 muy buenas estimaciones de la energía exacta del sistema a pesar
-de carecer de soluciones analíticas.
-
-\begin{table}[]
-    \centering
-    \begin{tabular}{ | l | c |}
-    \hline
-        \textbf{Método} & \textbf{Energía/$E_h$} \\
-         \hline
-         Experimento &  -2.9033 \\
-         Ignorando $H_{12}$ & -4.0000 \\
-         Variacional & -2.8477 \\
-         Perturbación 1$^\mathrm{er}$ orden & -2.7500 \\
-         Perturbación 2º orden & -2.9077 \\
-     \hline    
-    \end{tabular}
-    \caption{Estimaciones de la energía del átomo de 
-    Helio a partir de  diferentes aproximaciones.}
-    \label{tab:my_label}
-\end{table}
-
-%\begin{thebibliography}{}
-%\bibitem{atkins_depaula} Atkins, P and De Paula, J. 2006. ``Physical Chemistry, 8th Edition''. Oxford University Press.
-%
-%\bibitem{atkins} Atkins, P and Friedman, R. 2005. ``Molecular Quantum Mechanics, 4th Edition''. Oxford University Press.
-%
-%\bibitem{fleisch} Fleisch, Daniel A. 2020. ``A student's guide to the Schr{\"o}dinger equation''. Cambridge University Press
-%
-%\bibitem{levine} Levine, I. N. 2013. ``Quantum
-%Chemistry, 7th Edition''. Pearson.
-%\end{thebibliography}
-\bibliographystyle{plainnat}
-
-
+de carecer de soluciones analíticas. La Figura \ref{fig:helio_metodos}
+resume los resultados de todas estas aproximaciones.
 
 \end{document}
