@@ -5,47 +5,30 @@
 \usepackage[spanish, es-tabla]{babel}
 \usepackage{amsmath}
 \usepackage{qf2}
-\newtheorem{theorem}{Postulado}
 \usepackage{mathabx}
 \usepackage{physics}
-\usepackage{amsmath}
-% Set up the images/graphics package
+\usepackage{braket}
+
 \usepackage{graphicx}
 \setkeys{Gin}{width=\linewidth,totalheight=\textheight,keepaspectratio}
-\graphicspath{{graphics/}}
+\graphicspath{{figs/}{figs/retratos/}{graphics/}}
 
 \title[Química Física II: Tema 10 - Moléculas poliatómicas]{
 Tema 10: Estructura Electrónica de Moléculas Poliatómicas}
-%\author{David De Sancho}
 \date{}  % if the \date{} command is left out, the current date will be used
 
-% The following package makes prettier tables.  We're all about the bling!
 \usepackage{booktabs}
 
-% The units package provides nice, non-stacked fractions and better spacing
-% for units.
 \usepackage{units}
 
-% The fancyvrb package lets us customize the formatting of verbatim
-% environments.  We use a slightly smaller font.
 \usepackage{fancyvrb}
 \fvset{fontsize=\normalsize}
 
-% Small sections of multiple columns
 \usepackage{multicol}
 
-% Provides paragraphs of dummy text
-\usepackage{lipsum}
-
-% These commands are used to pretty-print LaTeX commands
-\newcommand{\doccmd}[1]{\texttt{\textbackslash#1}}% command name -- adds backslash automatically
-\newcommand{\docopt}[1]{\ensuremath{\langle}\textrm{\textit{#1}}\ensuremath{\rangle}}% optional command argument
-\newcommand{\docarg}[1]{\textrm{\textit{#1}}}% (required) command argument
-\newenvironment{docspec}{\begin{quote}\noindent}{\end{quote}}% command specification environment
-\newcommand{\docenv}[1]{\textsf{#1}}% environment name
-\newcommand{\docpkg}[1]{\texttt{#1}}% package name
-\newcommand{\doccls}[1]{\texttt{#1}}% document class name
-\newcommand{\docclsopt}[1]{\texttt{#1}}% document class option name
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 
 \begin{document}
 
@@ -55,16 +38,14 @@ Tema 10: Estructura Electrónica de Moléculas Poliatómicas}
 \noindent 
 En este tema extendemos los conceptos que aplicamos en
 el caso de las moléculas sencillas a moléculas que tienen
-más de dos átomos. En particular, nos centraremos en la 
+más de dos átomos. Primero usaremos la 
 teoría de enlace de valencia para las moléculas de
 agua y metano, que nos permitirán entender 
 conceptos clave como la promoción de electrones y la
-hibridación.
+hibridación. Después aplicaremos la teoría de orbitales 
+moleculares a los sistemas $\pi$ conjugados mediante el método
+de Hückel.
 \end{abstract}
-
-%\printclassoptions
-
-
 
 \section{Teoría de enlace de valencia}
 
@@ -82,18 +63,17 @@ no emparejados en los orbitales 2p del oxígeno pueden emparejarse
 con un electrón en un orbital 1s del hidrógeno, formando cada
 combinación un enlace $\sigma$.  Cada uno de los enlaces 
 resultantes tiene simetría cilíndrica alrededor de un eje internuclear
-O-H. Dado que los orbitales 2p$_y$ y 2p$_z$ están a 90º entre sí,
-los dos enlaces $\sigma$ también están a 90$^o$ entre sí. Por lo
+O-H. Dado que los orbitales 2p$_y$ y 2p$_z$ están a 90$^\circ$ entre sí,
+los dos enlaces $\sigma$ también están a 90$^\circ$ entre sí. Por lo
 tanto, la predicción de la teoría de enlace de valencia es que el 
 H$_2$O debería ser una molécula angular con un ángulo de enlace 
-de 90º. Esta predicción es claramente incorrecta pues como es
-bien sabido el ángulo de enlace real es de 104.5º.
-
+de 90$^\circ$. Esta predicción es claramente incorrecta pues, como es
+bien sabido, el ángulo de enlace real es de 104.5$^\circ$.
 
 Otra limitación de la teoría de enlace de valencia es no poder
 explicar la tetravalencia del carbono para formar cuatro enlaces. 
 La configuración de estado fundamental del carbono 
-(2s$^2$2p$^1_x$2p$_y^1$) sugiere que solo debería formar dos
+([He]2s$^2$2p$^1_x$2p$_y^1$) sugiere que solo debería formar dos
 enlaces.
 Estas limitaciones se resuelven mediante los conceptos de 
 \textbf{promoción} e \textbf{hibridación}. 
@@ -103,64 +83,107 @@ un electrón a un orbital de mayor energía. En el caso del carbono,
 la promoción de un electrón 2s a un orbital 
 2p permite la formación de cuatro enlaces $\sigma$, emparejando con
 electrones de otros átomos. Aunque se necesita energía para la
-promoción, esta se recupera debido a la capacidad del átomo 
-promovido para formar más enlaces. La promoción y la formación de cuatro enlaces son características del carbono, ya que la energía 
-de promoción es baja, aliviando la repulsión electrón-electrón. 
+promoción, esta se recupera con creces gracias a que el átomo 
+promovido puede formar más enlaces. La promoción es característica
+del carbono porque su energía de promoción es pequeña: el electrón
+promovido abandona un orbital 2s doblemente ocupado y pasa a un 
+orbital 2p vacío, con lo que se reduce notablemente la repulsión 
+electrón-electrón que experimentaba.
 Es importante tener en cuenta que la promoción no es un proceso 
 real, sino una contribución conceptual al cambio de energía cuando 
 se forman enlaces.
 
-Sin embargo, los cuatro enlaces $\sigma$ formados por la molécula
-de metano son idénticos, mientras que el concepto de hibridación
-sugeriría la formación tres enlaces idénticos por parte de los 
-orbitales 2p y uno diferente, formado por el orbital 2s. Este
-problema se resuelve introduciendo el concepto de orbital híbrido
-formado por la interferencia entre orbitales 2s y 2p.
-En el caso del metano, esto resultaría en la formación de cuatro 
-orbitales 
-híbridos
+Sin embargo, la promoción por sí sola tampoco basta: con un orbital
+2s y tres orbitales 2p semiocupados, el carbono formaría tres 
+enlaces idénticos con los orbitales 2p y uno diferente con el 2s,
+mientras que los cuatro enlaces $\sigma$ de la molécula de metano 
+son idénticos. Este problema se resuelve introduciendo el concepto
+de \textbf{orbital híbrido}, formado por la interferencia entre 
+orbitales 2s y 2p (Figura \ref{fig:construccion-sp}).
+En el caso del metano, esto resulta en la formación de cuatro 
+orbitales híbridos
 \begin{align*}
-    h_1=s+p_x+p_y+p_z\\
-    h_2=s-p_x+p_y-p_z\\
-    h_3=s-p_x-p_y+p_z\\
-    h_4=s+p_x-p_y-p_z
+    h_1&=\tfrac{1}{2}(s+p_x+p_y+p_z)\\
+    h_2&=\tfrac{1}{2}(s-p_x+p_y-p_z)\\
+    h_3&=\tfrac{1}{2}(s-p_x-p_y+p_z)\\
+    h_4&=\tfrac{1}{2}(s+p_x-p_y-p_z)
 \end{align*}
-Se trata de una hibridación sp$^3$ en la que los ejes 
-de los orbitales tienen simetría tetraédrica, con
-un ángulo de 109.47º. Estos orbitales son capaces de
-formar cuatro enlaces $\sigma_\mathrm{C-H}$ equivalentes
-formados por el orbital híbrido $h_i$ y un orbital 
-H1s. La función de onda del orbital molecular correspondiente
-será 
+Se trata de una hibridación sp$^3$: cada híbrido tiene una cuarta
+parte de carácter s y tres cuartas partes de carácter p.
+%
+\begin{figure*}[!htb]
+\includegraphics{hibridacion_construccion-sp_v1}
+\caption{Construcción de un orbital híbrido: partes angulares de un
+orbital $s$, de un $p_z$ y de su suma (en azul, las regiones 
+positivas; en naranja, las negativas). Donde $s$ y $p_z$ tienen el 
+mismo signo interfieren constructivamente, y el híbrido apunta en 
+esa dirección.}
+\label{fig:construccion-sp}
+\end{figure*}
+
+Los coeficientes no son arbitrarios. Como los orbitales $s$, 
+$p_x$, $p_y$ y $p_z$ son ortonormales, el producto escalar de dos
+híbridos es la suma de los productos de sus coeficientes. Así, 
+cada híbrido está normalizado,
+$\braket{h_1|h_1}=\tfrac{1}{4}(1+1+1+1)=1$, y dos híbridos 
+distintos son ortogonales, por ejemplo
 \begin{equation*}
-	\sigma_\mathrm{C-H}=h_1(1)1s_{A}(2)+h_1(2)1s_{A}(1)
+\braket{h_1|h_2}=\tfrac{1}{4}(1-1+1-1)=0
 \end{equation*}
+La parte $p$ de cada híbrido apunta en la dirección del vector 
+formado por sus coeficientes $p$: $(1,1,1)$ para $h_1$ y 
+$(-1,1,-1)$ para $h_2$. El ángulo $\theta$ entre ambas 
+direcciones cumple
+\begin{equation*}
+\cos\theta=\frac{(1,1,1)\cdot(-1,1,-1)}{\sqrt{3}\sqrt{3}}=-\frac{1}{3}
+\quad\Rightarrow\quad \theta=109.47^\circ
+\end{equation*}
+de modo que los ejes de los cuatro híbridos apuntan hacia los 
+vértices de un tetraedro (Figura \ref{fig:geometrias}).
+Estos orbitales son capaces de
+formar cuatro enlaces $\sigma_\mathrm{C-H}$ equivalentes, 
+cada uno formado por un orbital híbrido $h_i$ y un orbital 
+1s del hidrógeno. La parte espacial de la función de onda del par 
+de electrones del enlace será, sin normalizar,
+\begin{equation*}
+	\sigma_\mathrm{C-H}=h_1(1)\mathrm{1s}_\mathrm{H}(2)+h_1(2)\mathrm{1s}_\mathrm{H}(1)
+\end{equation*}
+igual que en la molécula de H$_2$ del Tema 9.
+
+\begin{figure*}[!htb]
+\includegraphics{hibridacion_geometrias_v1}
+\caption{Direcciones de los orbitales híbridos sp, sp$^2$ y 
+sp$^3$, con los ángulos que forman entre sí.}
+\label{fig:geometrias}
+\end{figure*}
 
 La hibridación también se puede usar para explicar el enlace
 doble de la molécula de eteno, H$_2$C=CH$_2$. Se trata de 
 una molécula plana con ángulos entre los átomos próximos
-a los 120º. En este caso un electrón del orbital 2s promueve
-a uno  de los orbitales p y se forman tres orbitales híbridos
+a los 120$^\circ$. En este caso un electrón del orbital 2s se 
+promueve a uno de los orbitales p y se forman tres orbitales híbridos
 sp$^2$, ubicados en un plano y orientados hacia los vértices
-de un triángulo
+de un triángulo equilátero
 \begin{align*}
-    h_1&=s+2^{1/2}p_y\\
-    h_2&=s+(3/2)^{1/2}p_x-(1/2)^{1/2}p_y\\
-    h_3&=s-(3/2)^{1/2}p_x-(1/2)^{1/2}p_y
+    h_1&=\tfrac{1}{\sqrt{3}}\big(s+\sqrt{2}\,p_y\big)\\
+    h_2&=\tfrac{1}{\sqrt{3}}\big(s+\sqrt{3/2}\,p_x-\sqrt{1/2}\,p_y\big)\\
+    h_3&=\tfrac{1}{\sqrt{3}}\big(s-\sqrt{3/2}\,p_x-\sqrt{1/2}\,p_y\big)
 \end{align*}
-El tercer orbital, 2p$_z$ no está incluido
+Se puede comprobar de la misma manera que son ortonormales 
+y que forman ángulos de 120$^\circ$ entre sí.
+El orbital 2p$_z$ no está incluido
 en la hibridación y su eje es perpendicular al plano del
 enlace.  La formación de enlaces $\sigma$ se produce al aparearse
 los orbitales sp$^2$ de dos átomos de carbono y de estos
 con los orbitales 1s de cuatro átomos de hidrógeno. Además,
-se forman enlaces $\pi$ a partir de los orbitales atómicos
-p$_z$ de los dos átomos de carbono.
+se forma un enlace $\pi$ a partir de los orbitales atómicos
+2p$_z$ de los dos átomos de carbono.
 
 Finalmente, en el caso de la molécula de etino, se forman
 orbitales híbridos sp, a partir del s y el p$_z$
 \begin{align*}
-    h_1&=s+p_z\\
-    h_2&=s-p_z
+    h_1&=\tfrac{1}{\sqrt{2}}(s+p_z)\\
+    h_2&=\tfrac{1}{\sqrt{2}}(s-p_z)
 \end{align*}
 Los orbitales híbridos resultantes están dirigidos en sentidos
 opuestos del eje entre los dos núcleos de la molécula, que
@@ -178,40 +201,41 @@ de hidrógeno mediante un enlace $\sigma$ combinándose con los
 correspondientes orbitales 1s. La densidad electrónica es 
 idéntica en los seis enlaces C-C, lo cual resulta en una geometría
 plana en forma de hexágono. Todos los enlaces C-C tienen la 
-misma longitud (1.39 {\AA} y todos los ángulos de enlace 
-son de 120º. Como los átomos de carbono presentan hibridación
+misma longitud (1.39 \AA) y todos los ángulos de enlace 
+son de 120$^\circ$. Como los átomos de carbono presentan hibridación
 sp$^2$, cada átomo de carbono tiene un orbital p perpendicular
 al plano del anillo que solapa con los orbitales p de los 
-carbonos contiguos para formar un círculo de densidad electrónica 
-p por encima y por debajo del plano molecular.
+carbonos contiguos para formar un anillo de densidad electrónica 
+$\pi$ por encima y por debajo del plano molecular.
 La representación del benceno como un hexágono regular con un 
 círculo en el centro evoca el solapamiento cíclico de los seis
 orbitales 2p.
 
-Se puede representar por dos estructuras de Lewis, que difieren 
+El benceno se puede representar por dos estructuras de Lewis, que difieren 
 entre sí en la disposición de los electrones que forman enlaces 
-$\pi$. La molécula real es un híbrido de todas ellas y, cada
+$\pi$. La molécula real es un híbrido de ambas, y cada
 estructura se llama forma resonante. La molécula de benceno es 
-el prototipo de molécula aromática con una estabilidad extra 
+el prototipo de molécula aromática, con una estabilidad extra 
 debida a la deslocalización.
 
 \section{Teoría de orbitales moleculares}
-Las orbitales moleculares de moléculas poliatómicas se 
-construyen de manera similar a las de moléculas diatómicas,
+Los orbitales moleculares de moléculas poliatómicas se 
+construyen de manera similar a los de moléculas diatómicas,
 utilizando más orbitales atómicos. Al igual que en las moléculas
-diatómicas, estas orbitales se extienden por toda la molécula. 
-La forma general de una orbital molecular es
+diatómicas, estos orbitales se extienden por toda la molécula. 
+La forma general de un orbital molecular es
 \begin{equation}
-\psi=\sum c_i\chi_i,
+\psi=\sum_i c_i\chi_i,
 \end{equation}
 donde $\chi_i$ es un orbital atómico y la suma incluye todos
 los orbitales de valencia de los átomos en la molécula.
 Los coeficientes $c_i$ se determinan mediante ecuaciones 
-seculares y determinantes seculares. 
+seculares y determinantes seculares, como en el método de 
+variaciones lineal del Tema 6. 
 
 Por simplicidad, consideremos de nuevo el caso más sencillo 
 posible, el de una molécula cuyos orbitales moleculares 
-se forman a partir de dos orbitales atómicos $A$ and $B$,
+se forman a partir de dos orbitales atómicos normalizados $A$ y $B$,
 con coeficientes $c_A$ y $c_B$, es decir
 \begin{equation}
 \psi=c_AA+c_BB
@@ -219,35 +243,41 @@ con coeficientes $c_A$ y $c_B$, es decir
 Si recordamos el teorema variacional, la energía puede calcularse
 como 
 \begin{equation}
-E=\frac{\int \psi^\star \hat{H}\psi d\tau}{\int \psi^\star\psi d\tau}
+E=\frac{\int \psi^\star \hat{H}\psi\, d\tau}{\int \psi^\star\psi\, d\tau}
 \end{equation}
 y la mejor combinación lineal de $A$ y $B$ es aquella que 
 minimiza la energía, para la cual
-\begin{align}
-	\frac{\partial E}{\partial c_A}=0 \\
+\begin{equation}
+	\frac{\partial E}{\partial c_A}=0 \qquad
 	\frac{\partial E}{\partial c_B}=0
-\end{align}
-La correspondiente ecuación secular es 
+\end{equation}
+Las correspondientes ecuaciones seculares son 
 \begin{align}
 	(\alpha_A - E)c_A +(\beta-ES)c_B =& 0 \\
 	(\beta - ES)c_A +(\alpha_B-E)c_B =& 0
 \end{align}
-donde estamos definiendo la integral de Coulomb 
-$\alpha_A=\bra{A}H\ket{A}$, $\alpha_B=\bra{B}H\ket{B}$
-y la integral de resonancia $\beta=\bra{A}H\ket{B}$. Como
+donde estamos definiendo las integrales de Coulomb 
+$\alpha_A=\bra{A}\hat{H}\ket{A}$ y $\alpha_B=\bra{B}\hat{H}\ket{B}$,
+la integral de resonancia $\beta=\bra{A}\hat{H}\ket{B}$ y la 
+integral de solapamiento $S=\braket{A|B}$. Como los orbitales 
+atómicos están normalizados, $\braket{A|A}=\braket{B|B}=1$, y 
+por eso en la diagonal sólo aparece $E$. Como
 vimos, la manera de encontrar las soluciones de $c_A$ y $c_B$
 es primero resolver el determinante secular
 \begin{equation}
 \begin{vmatrix}
- \alpha_A-ES &  \beta - ES \\ 
- \beta-ES &  \alpha_B-ES
+ \alpha_A-E &  \beta - ES \\ 
+ \beta-ES &  \alpha_B-E
 \end{vmatrix}= 0
 \end{equation}
-que en el caso de dos funciones de base tiene dos soluciones
-para $E$
+que en el caso de dos funciones de base idénticas, con 
+$\alpha_A=\alpha_B=\alpha$, tiene dos soluciones para $E$
 \begin{equation}
-	E=\frac{\alpha\pm\beta}{1\pm S}
+	E_+=\frac{\alpha+\beta}{1+S} \qquad
+	E_-=\frac{\alpha-\beta}{1-S}
 \end{equation}
+Como $\beta<0$, $E_+$ corresponde al orbital enlazante y $E_-$ al
+antienlazante.
 A partir de los distintos valores de $E$, podemos encontrar
 los correspondientes coeficientes $c_A$ y $c_B$.
 
@@ -258,8 +288,9 @@ se puede predecir calculando la energía total para diferentes
 posiciones nucleares y seleccionando la conformación con la 
 energía más baja.
 
+\subsection{El método de Hückel}
 La teoría de orbitales moleculares es capaz de tratar sin 
-sin dificultad moléculas grandes. Aquí nos limitaremos 
+dificultad moléculas grandes. Aquí nos limitaremos 
 a introducir un sencillo tratamiento del enlace $\pi$
 en moléculas conjugadas, donde hay una alternancia de 
 enlaces simples y dobles a lo largo de una cadena de átomos
@@ -274,40 +305,124 @@ los átomos de carbono se tratan de manera idéntica, por
 lo que todas las integrales de Coulomb $\alpha$ para los 
 orbitales atómicos que contribuyen a los orbitales $\pi$ 
 se establecen como iguales. Por otro lado, se asumen 
-aproximaciones drásticas para las integrales de resonancia:
-entre átomos vecinos, usamos un único valor de $\beta$, mientras
+aproximaciones drásticas para las demás integrales: 
+todas las integrales de solapamiento entre átomos distintos se
+toman como nulas, $S=0$; entre átomos vecinos usamos un único 
+valor de la integral de resonancia, $\beta$, mientras
 que para pares de átomos más alejados entre sí se asume que
 $\beta=0$. Esto simplifica notablemente el determinante secular,
 que para el butadieno pasa a ser tan sencillo como
 \begin{equation}
 \begin{vmatrix}
-	\alpha-ES &  \beta  & 0 & 0 \\ 
-	\beta  & \alpha-ES &  \beta  & 0 \\ 
-	0 & \beta  &  \alpha-ES &  \beta  \\ 
-	0 & 0 & \beta  & \alpha-ES  
+	\alpha-E &  \beta  & 0 & 0 \\ 
+	\beta  & \alpha-E &  \beta  & 0 \\ 
+	0 & \beta  &  \alpha-E &  \beta  \\ 
+	0 & 0 & \beta  & \alpha-E  
 \end{vmatrix}= 0
 \end{equation}
+Si dividimos cada fila por $\beta$ y llamamos $x=(\alpha-E)/\beta$,
+el determinante queda
+\begin{equation}
+\begin{vmatrix}
+	x & 1 & 0 & 0 \\ 
+	1 & x & 1 & 0 \\ 
+	0 & 1 & x & 1 \\ 
+	0 & 0 & 1 & x  
+\end{vmatrix}= x^4-3x^2+1 = 0
+\end{equation}
+una ecuación de segundo grado en $x^2$, con soluciones 
+$x^2=(3\pm\sqrt{5})/2$, es decir, $x=\pm1.618$ y $x=\pm0.618$.
 Esto permite encontrar con gran facilidad las soluciones
 para las energías de los orbitales y los valores de los
 coeficientes. En el caso del butadieno, estas energías son
-$E=\alpha\pm 1.62\beta$ y $E=\alpha\pm 0.62\beta$. Los
+$E=\alpha\pm 1.618\beta$ y $E=\alpha\pm 0.618\beta$. Los
 cuatro electrones del sistema $\pi$ se acomodan en los 
-orbitales de más baja energía. El método de Hückel es
-capaz de explicar la estabilización adicional debida a la
-deslocalización en los sistemas conjugados.
+dos orbitales de más baja energía, que, como $\beta<0$, son
+$\alpha+1.618\beta$ y $\alpha+0.618\beta$ (Figura \ref{fig:huckel}).
+La energía total de los electrones $\pi$ es
+\begin{equation}
+E_\pi=2(\alpha+1.618\beta)+2(\alpha+0.618\beta)=4\alpha+4.472\beta
+\end{equation}
 
-%\begin{thebibliography}{}
-%\bibitem{atkins_depaula} Atkins, P and De Paula, J. 2006. ``Physical Chemistry, 8th Edition''. Oxford University Press.
-%
-%\bibitem{atkins} Atkins, P and Friedman, R. 2005. ``Molecular Quantum Mechanics, 4th Edition''. Oxford University Press.
-%
-%\bibitem{fleisch} Fleisch, Daniel A. 2020. ``A student's guide to the Schr{\"o}dinger equation''. Cambridge University Press
-%
-%\bibitem{levine} Levine, I. N. 2013. ``Quantum
-%Chemistry, 7th Edition''. Pearson.
-%\end{thebibliography}
-\bibliographystyle{plainnat}
+El método de Hückel es capaz de explicar la estabilización 
+adicional debida a la deslocalización en los sistemas conjugados.
+Para el eteno, el mismo tratamiento con dos átomos da 
+$E=\alpha\pm\beta$, y sus dos electrones $\pi$ tienen una energía
+$2\alpha+2\beta$. Si los dos dobles enlaces del butadieno 
+estuviesen localizados, como en dos moléculas de eteno, la 
+energía sería $4\alpha+4\beta$. La diferencia,
+\begin{equation}
+E_\mathrm{desloc}=(4\alpha+4.472\beta)-(4\alpha+4\beta)=0.472\beta
+\end{equation}
+es la \textbf{energía de deslocalización}. Como $\beta<0$, es una
+estabilización.
 
+\begin{figure*}[!htb]
+\includegraphics{huckel_niveles_butadieno-benceno_v1}
+\caption{Niveles de Hückel del butadieno y del benceno, con la 
+energía creciendo hacia arriba ($\beta<0$). Junto a cada nivel 
+del butadieno se representan los coeficientes de su orbital 
+molecular en los cuatro carbonos, con área proporcional a 
+$c^2$ y color según el signo. Los niveles del benceno coinciden
+con los vértices de un hexágono inscrito en un círculo de radio 
+$2|\beta|$ y apoyado en uno de sus vértices.}
+\label{fig:huckel}
+\end{figure*}
 
+En el benceno, el determinante de Hückel es de $6\times6$ y, al
+ser la molécula cíclica, el primer carbono también es vecino del
+sexto. Sus soluciones son $E=\alpha+2\beta$, $\alpha+\beta$ 
+(doblemente degenerado), $\alpha-\beta$ (doblemente degenerado) y
+$\alpha-2\beta$. Los seis electrones $\pi$ ocupan los tres 
+orbitales enlazantes, con
+\begin{equation}
+E_\pi=2(\alpha+2\beta)+4(\alpha+\beta)=6\alpha+8\beta
+\end{equation}
+frente a los $6\alpha+6\beta$ de tres dobles enlaces localizados.
+La energía de deslocalización del benceno es por tanto $2\beta$, 
+mucho mayor que la del butadieno: es la estabilidad extra de la 
+molécula aromática que la teoría de enlace de valencia sólo 
+describía cualitativamente mediante la resonancia.
+
+La construcción del círculo de la Figura \ref{fig:huckel} sirve
+para cualquier polieno cíclico de $N$ carbonos: sus niveles son
+los vértices de un polígono regular de $N$ lados inscrito en el
+círculo y apoyado en uno de sus vértices. Hay siempre un único
+nivel más bajo, $\alpha+2\beta$, y por encima los niveles
+enlazantes aparecen en parejas degeneradas. Para llenar todos
+los orbitales enlazantes hacen falta, por tanto, 2 electrones para
+el nivel más bajo y 4 para cada pareja, es decir, $4n+2$
+electrones $\pi$ ($n=0,1,2,\ldots$). Es la \textbf{regla de
+Hückel}: los sistemas cíclicos conjugados con $4n+2$ electrones
+$\pi$, como el benceno ($n=1$), tienen una capa cerrada y son
+aromáticos. Con $4n$ electrones $\pi$ la última pareja degenerada
+queda a medio llenar. En el ciclobutadieno, con 4 electrones
+$\pi$, los niveles son $\alpha+2\beta$, $\alpha$ (doblemente
+degenerado) y $\alpha-2\beta$; dos electrones ocupan el nivel más
+bajo y los otros dos se reparten, con espines paralelos, entre
+los dos orbitales de energía $\alpha$. Su energía,
+$E_\pi=4\alpha+4\beta$, es la de dos dobles enlaces localizados:
+la deslocalización no lo estabiliza.
+
+Por último, el método de Hückel predice cómo cambia la diferencia
+de energía entre el orbital ocupado más alto (HOMO, del inglés
+\textit{highest occupied molecular orbital}) y el vacante más bajo
+(LUMO, \textit{lowest unoccupied molecular orbital}) a medida que se
+alarga la cadena conjugada. En el eteno vale $2|\beta|$ y en el 
+butadieno $1.236|\beta|$, y sigue disminuyendo con cada doble 
+enlace que se añade (Figura \ref{fig:homo-lumo}). La transición
+HOMO$\to$LUMO es la que da la banda de absorción de menor energía 
+del espectro electrónico, de modo que cuanto más larga es la 
+cadena conjugada, a mayor longitud de onda absorbe la molécula. 
+Los polienos muy largos, como el $\beta$-caroteno, con once dobles
+enlaces conjugados, absorben ya en el visible y son coloreados.
+
+\begin{figure}[!htb]
+\includegraphics{huckel_homo-lumo_polienos_v1}
+\caption{Diferencia de energía HOMO--LUMO de los polienos lineales
+según el método de Hückel, en función del número de dobles enlaces
+conjugados.}
+\label{fig:homo-lumo}
+\end{figure}
 
 \end{document}
