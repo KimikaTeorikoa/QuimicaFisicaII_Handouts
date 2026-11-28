@@ -328,6 +328,7 @@ degenerados. Las energías asociadas a los estados excitados
 son 
 \begin{equation}
     E=h_{1s} + h_{2s} +J_{1s,2s} \pm K_{1s,2s}
+    \label{eq:energia-1s2s}
 \end{equation}
 \begin{marginfigure}
 \includegraphics{helio_singlete-triplete_v1}
@@ -360,18 +361,7 @@ Como consecuencia, los electrones del triplete tienden a evitarse
 y su repulsión es menor (de $J$ a $J-K$, con $K_{1s,2s}>0$), 
 mientras que en el singlete la repulsión aumenta (de $J$ a $J+K$).
 Por eso el triplete es el estado más estable de los dos.
-La Figura \ref{fig:hueco-fermi} muestra este efecto en un modelo 
-sencillo.
-
-\begin{figure}[!htb]
-\includegraphics{polielectronicos_hueco-fermi_v1}
-\caption{Densidad de probabilidad de dos electrones en una caja
-unidimensional, uno en el orbital $n=1$ y otro en el $n=2$, con
-parte espacial simétrica (singlete, izquierda) y antisimétrica 
-(triplete, derecha). En el triplete la densidad se anula en la 
-diagonal $x_1=x_2$: es el hueco de Fermi.}
-\label{fig:hueco-fermi}
-\end{figure}
+En el Apéndice vemos de dónde sale el término $K_{1s,2s}$.
 
 \section{Átomos polielectrónicos: penetración y apantallamiento}
 Hasta ahora hemos limitado nuestra discusión a los átomos
@@ -446,7 +436,8 @@ repulsión se reduce de $J$ a $J-K$.
 Esto resulta en la denominada \textbf{regla de máxima multiplicidad de Hund}\sidenote{Debida al científico alemán Friedrich Hermann Hund, quien también descubrió el efecto túnel}, que podemos formular así:
  \begin{displayquote}
 Los electrones ocupan orbitales diferentes de una subcapa antes 
-de ocupar doblemente un mismo orbital.
+de ocupar doblemente un mismo orbital, y lo hacen con espines
+paralelos.
 \end{displayquote}
 
 Es por este motivo que los electrones desapareados en los átomos de C, N y O tienen el mismo espín.
@@ -531,5 +522,76 @@ $I_i\approx-\varepsilon_i$. Es sólo una aproximación, porque supone
 que los orbitales de los demás electrones no cambian al ionizar el 
 átomo, pero los valores que proporciona comparan bien con los 
 experimentales.
+
+\pagebreak
+\appendix
+\subsection{APÉNDICE: Derivación de la integral de intercambio $K_{1s,2s}$}
+En la Ecuación \ref{eq:energia-1s2s} hemos afirmado que la energía del
+primer estado excitado del helio contiene un término de intercambio,
+$K_{1s,2s}$, que se suma en el singlete y se resta en el triplete.
+Aquí veremos de dónde sale ese término.
+
+\paragraph{Origen del término de intercambio.}
+Los orbitales 1s y 2s son reales y ortonormales
+($\braket{1s}{1s}=\braket{2s}{2s}=1$ y $\braket{1s}{2s}=0$).
+Como en el caso del estado fundamental, el hamiltoniano
+no actúa sobre el espín y su contribución es 1 por estar normalizada, de
+modo que basta con la parte espacial de la función de onda
+\begin{equation}
+    \Phi_\pm=\frac{1}{\sqrt{2}}\big[1s(1)2s(2)\pm2s(1)1s(2)\big]
+\end{equation}
+donde el signo $+$ corresponde al singlete y el $-$ al triplete.
+Abreviando $\ket{1s\,2s}=\ket{1s(1)2s(2)}$ y
+$\ket{2s\,1s}=\ket{2s(1)1s(2)}$,
+y con $\hat{H}=\hat{h}_1+\hat{h}_2+1/r_{12}$, la energía es
+\begin{equation}
+\begin{split}
+    E_\pm=\mel{\Phi_\pm}{\hat{H}}{\Phi_\pm}=\frac{1}{2}\Big[
+    &\mel{1s\,2s}{\hat{H}}{1s\,2s}+\mel{2s\,1s}{\hat{H}}{2s\,1s}\\
+    &\pm\mel{1s\,2s}{\hat{H}}{2s\,1s}\pm\mel{2s\,1s}{\hat{H}}{1s\,2s}\Big]
+\end{split}
+\end{equation}
+Veamos los dos tipos de contribución al hamiltoniano:
+\begin{itemize}
+\item \emph{Términos de un electrón.} Los dos términos diagonales dan
+lo mismo,
+\[
+    \mel{1s\,2s}{\hat{h}_1+\hat{h}_2}{1s\,2s}=
+    \mel{2s\,1s}{\hat{h}_1+\hat{h}_2}{2s\,1s}=h_{1s}+h_{2s}
+\]
+Los términos cruzados se anulan
+por la ortogonalidad de los orbitales; por ejemplo,
+\[
+    \mel{1s\,2s}{\hat{h}_1}{2s\,1s}=
+    \mel{1s}{\hat{h}}{2s}\braket{2s}{1s}=0
+\]
+\item \emph{Repulsión interelectrónica.} Los dos términos diagonales son
+iguales entre sí, porque basta renombrar las variables de integración
+$1\leftrightarrow2$ (con $r_{12}=r_{21}$), y lo mismo ocurre con los dos
+cruzados. Definimos así
+\begin{align}
+    J_{1s,2s}&=\mel{1s(1)2s(2)}{\frac{1}{r_{12}}}{1s(1)2s(2)}
+    \nonumber\\
+    &=\iint [1s(1)]^2\,\frac{1}{r_{12}}\,[2s(2)]^2\,d\tau_1d\tau_2\\
+    K_{1s,2s}&=\mel{1s(1)2s(2)}{\frac{1}{r_{12}}}{2s(1)1s(2)}
+    \nonumber\\
+    &=\iint [1s(1)2s(1)]\,\frac{1}{r_{12}}\,[1s(2)2s(2)]\,d\tau_1d\tau_2
+    \label{eq:K-definicion}
+\end{align}
+\end{itemize}
+Sumando todo, recuperamos $E_\pm=h_{1s}+h_{2s}+J_{1s,2s}\pm K_{1s,2s}$.
+Las dos integrales tienen la misma forma, pero en $K$ cada densidad
+$|\psi|^2$ se sustituye por la \textbf{densidad de solapamiento}
+$\rho_{12}(\mathbf{r})=1s(\mathbf{r})\,2s(\mathbf{r})$. Esta función toma
+valores positivos y negativos (cambia de signo en el nodo del 2s), de modo
+que no puede interpretarse como una distribución de carga real; por eso $K$
+no tiene análogo clásico.
+Por la ortogonalidad, su integral sobre todo el espacio se anula,
+$\int\rho_{12}\,d\tau=\braket{1s}{2s}=0$: la carga neta de $\rho_{12}$ es
+cero. Esto \emph{no} implica que $K$ sea cero, porque en la
+Ecuación \ref{eq:K-definicion} cada elemento de $\rho_{12}(\mathbf{r}_1)$
+interacciona con cada elemento de $\rho_{12}(\mathbf{r}_2)$ a través de
+$1/r_{12}$. Lo que $K$ mide es la energía de interacción de $\rho_{12}$ consigo
+misma, que es positiva aunque la carga neta sea nula.
 
 \end{document}
