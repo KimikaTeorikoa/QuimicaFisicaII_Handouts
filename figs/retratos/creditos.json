@@ -158,5 +158,21 @@
   "pie": "Otto Stern (1888--1969) hacia 1940",
   "slug": "stern",
   "tema": "05"
+ },
+ {
+  "archivo": "retrato_oppenheimer_v1.jpg",
+  "persona": "J. Robert Oppenheimer",
+  "commons": "File:Oppenheimer-j r ID badge.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Oppenheimer-j_r_ID_badge.jpg",
+  "autor": "Los Alamos National Laboratory",
+  "fecha": "años cuarenta",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "credito": "Los Alamos National Laboratory / Wikimedia Commons",
+  "px": "536x734",
+  "original": "536x734",
+  "pie": "J. Robert Oppenheimer (1904--1967) en su fotografía de identificación de Los Álamos",
+  "slug": "oppenheimer",
+  "tema": "09"
  }
 ]
