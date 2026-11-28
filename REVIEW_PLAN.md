@@ -538,6 +538,11 @@ Las cuatro figuras colocadas y citadas desde el texto.
 5. Diagrama de flujo del ciclo SCF de Hartree-Fock.
 6. Singlete/triplete del He: niveles con la separación $2K$ marcada.
 
+> **2026-11-28:** retirada la figura del hueco de Fermi (caja 1D): el
+> texto explica ya el signo de $K$ sin contradicción, y en su lugar hay un
+> apéndice que deriva $E_\pm=h_{1s}+h_{2s}+J\pm K$ y la integral de intercambio
+> $K_{1s,2s}$ (densidad de solapamiento). nb07 genera 4 figuras. 0 overfull.
+
 ---
 
 ### Tema 8 — AUSENTE
@@ -559,7 +564,67 @@ Las cuatro figuras colocadas y citadas desde el texto.
 
 ---
 
-### Tema 9 — Moléculas diatómicas (`tema09.tex`, 690 líneas)
+### Tema 9 — Moléculas diatómicas (`tema09.tex`, 690 líneas) ✅ REVISADO 2026-11-02
+
+> **Estado tras la revisión (2026-11-02).** Cerrados todos los 🔴/🟠/🟡 de la
+> tabla: H$_2^+$, índices de los sumatorios, $R_{AB}$, 2p del N, ClF,
+> $1\sigma_g^21\sigma_u^2$, paréntesis, $D_e$/$D_0$ (Ec. nueva + nota con los
+> valores del H$_2$), notación 1s$_A$ (fuera $\chi$ y $\psi_A$), unidades de
+> $j$ y $k$, «superficie» → «curva», determinante de Slater con electrones en
+> filas (convenio del tema 7), apéndice reescrito sin overfull. Preámbulo
+> limpio. 🔵 hechos: orden de enlace, mezcla s–p con los dos órdenes, O$_2$
+> paramagnético, B$_2$ como prueba de la mezcla, tabla Li$_2$–F$_2$ (datos de
+> Huber y Herzberg), fallo de la teoría OM en la disociación (50 % iónico),
+> cifras LCAO frente a exactas del H$_2^+$, configuración y $b$ del HF y del
+> CO. Figuras: 5/5 (`h2_curva-potencial`, `h2mas_om-sigma-g-u` con mapas 2D,
+> `h2mas_energia-R`, `diatomicas_diagrama-om_N2-O2`, `hf_diagrama-om`).
+> 17 págs., 0 overfull.
+>
+> **Pendiente de decisión del autor:** (1) los dos bloques comentados
+> (Born-Oppenheimer alternativo y el párrafo de moléculas poliatómicas en EV),
+> y la línea comentada de CI: ¿borrar o recuperar?; (2) corrección
+> iónica-covalente formal en EV ($\psi_{cov}+\lambda\psi_{ion}$) y
+> resonancia — sólo se menciona en el párrafo de la disociación; (3) términos
+> moleculares ($^3\Sigma_g^-$), que están en la guía (MAPA §6, D7);
+> (4) comprobar los valores de B$_2$ y C$_2$ de la tabla (los menos precisos
+> de la literatura: 3.0 y 6.2 eV).
+>
+> **Segunda pasada (2026-11-15).** Relectura completa, comprobación de todas
+> las cifras y de las cinco figuras; 17 págs., 0 overfull. Corregido:
+> 🟠 plano nodal del $\sigma_u$ (los orbitales 1s no «se anulan», sus
+> contribuciones se cancelan); 🟠 $E_{1\sigma}$ es un valor esperado, no el
+> resultado de «aplicar el hamiltoniano» (texto y apéndice); 🟠 la frase
+> sobre la disociación remitía a algo que la sección de EV no decía;
+> 🟡 «un sólo», «ión», «Principio», verbo que faltaba ante el hamiltoniano
+> del H$_2^+$, $|c_\mathrm{F}|>|c_\mathrm{H}|$, 1s$_A$ en cursiva en todo el
+> tema, «hidrogenoide» → «de hidrógeno» en el apéndice, `\footnote` →
+> `\sidenote`, términos clave en negrita, frase suelta pegada tras la
+> Figura 3. Los valores de la tabla Li$_2$–F$_2$ parecen correctos dentro de la
+> precisión dada, pero no se han cotejado con la fuente: el punto 4 de arriba
+> sigue abierto.
+>
+> **Decisiones del autor (2026-11-15), aplicadas:** (5) HF y CO pasan a
+> numeración de valencia, como las homonucleares (HF: $1\sigma^2 2\sigma^2
+> 1\pi^4$, antienlazante $3\sigma^\star$; CO: $1\sigma^2 2\sigma^2 1\pi^4
+> 3\sigma^2$), con una frase que advierte de que en heteronucleares el número
+> no dice si un orbital es enlazante; figura `hf_diagrama-om` regenerada
+> (etiquetas y $|c_\mathrm{F}|>|c_\mathrm{H}|$, sigue en v1); (6) «y
+> Lineales» fuera del título y del resumen; (7) enlace polar con
+> $\phi_A,\phi_B$, como la LCAO; (8) retrato de Oppenheimer (tarjeta de Los
+> Álamos, PD US Government) en la sección de Born--Oppenheimer. Heitler y
+> London no tienen retrato en dominio público en Commons (sólo CC BY o
+> «Attribution»): descartados, como Gerlach en el tema 5.
+>
+> **Decisiones del autor (2026-11-28), aplicadas:** borrados los tres
+> bloques comentados (Born--Oppenheimer alternativo, párrafo de poliatómicas
+> en EV, línea de CI); los términos moleculares (D7) se dejan para el
+> Bloque 2 (espectroscopía), como los términos espectrales del tema 8.
+>
+> **Resuelto (2026-11-28):** el H$_2^+$ usa ya $1\sigma_g$/$1\sigma_u$ como
+> el H$_2$ y el N$_2$ (texto, apéndice, Figura 3 regenerada); una nota al margen
+> advierte de que Atkins los llama $1\sigma$ y $2\sigma$. Tabla Li$_2$--F$_2$: $R_e$ del
+> B$_2$ y C$_2$ cotejados con NIST/Huber--Herzberg; los $D_0$ (3.0, 6.2 eV) no
+> figuran como número en la WebBook y siguen sin cotejar con la fuente.
 
 **Correcciones**
 
@@ -619,7 +684,30 @@ las ecuaciones de la energía para el H$_2^+$"* y la nueva `\subsection`
 
 ---
 
-### Tema 10 — Moléculas poliatómicas (`tema10.tex`, 312 líneas)
+### Tema 10 — Moléculas poliatómicas (`tema10.tex`, 312 líneas) ✅ REVISADO 2026-11-02
+
+> **Estado tras la revisión (2026-11-02).** Cerrados todos los 🔴/🟠/🟡:
+> determinantes con $\alpha-E$ en la diagonal (y $S=0$ explícito en Hückel),
+> promoción/hibridación reescrito, grados como `$^\circ$`, género de
+> «orbital», «sin sin», «and», 1.618/0.618, signos de $E_\pm$, [He] en el C,
+> «se promueve», paréntesis de 1.39 Å, sujeto del benceno, $\sigma_{C-H}$
+> como función del par (sin normalizar, como el H$_2$). Preámbulo limpio.
+> 🔵 hechos: híbridos normalizados y comprobación de ortonormalidad y de
+> 109.47°; $x^4-3x^2+1=0$; energía de deslocalización del butadieno
+> (0.472β) y del benceno (2β); HOMO–LUMO y color de los polienos.
+> Figuras: 4/4 (`hibridacion_construccion-sp`, `hibridacion_geometrias`,
+> `huckel_niveles_butadieno-benceno` con coeficientes y círculo de Frost,
+> `huckel_homo-lumo_polienos`). 8 págs., 0 overfull.
+>
+> **Pendiente de decisión del autor:** (1) OM del H$_2$O por simetría y
+> diagrama de Walsh — contenido nuevo que exige etiquetas de simetría que el
+> curso no introduce; (2) regla 4n+2 de Hückel; (3) $\lambda_{max}$
+> experimentales de los polienos junto a la figura HOMO–LUMO (no añadidos:
+> hay que tomarlos de una fuente citable).
+>
+> **2026-11-28:** añadida la regla $4n+2$ de Hückel tras la energía de
+> deslocalización del benceno, con el círculo de Frost y el ciclobutadieno
+> ($E_\pi=4\alpha+4\beta$, sin estabilización). (1) y (3) no se hacen este curso.
 
 **Correcciones**
 
@@ -925,7 +1013,7 @@ directas sobre cada curva en lugar de leyenda.
 | Figura | Corrige |
 |---|---|
 | `hidrogeno_radial_Rnl` | rotula los nodos como $n-l-1$, frente al $(n-l)$ del texto (tema05 L188) |
-| `polielectronicos_hueco-fermi` | sustituye el párrafo autocontradictorio del hueco de Fermi (tema07 L354-363) |
+| ~~`polielectronicos_hueco-fermi`~~ (retirada 2026-11-28) | sustituía el párrafo autocontradictorio del hueco de Fermi (tema07 L354-363) |
 | `diatomicas_diagrama-om_N2-O2` | aporta la inversión $s$–$p$ y el paramagnetismo del O$_2$, ausentes del tema09 |
 | `h2_curva-potencial_De-D0` | distingue $D_e$ de $D_0$, confundidos en tema09 L115-116 |
 | `variacional_oscilador_E-lambda` | recupera gráficamente el ejemplo comentado de tema06 L135-181 |

@@ -29,8 +29,8 @@ tiene scipy).
 | `nb04_momento_angular.ipynb` | 4 | Momento angular |
 | `nb05_hidrogeno.ipynb` | 5 | Átomo de hidrógeno |
 | `nb06_metodos_aproximados.ipynb` | 4 | Métodos aproximados |
-| `nb07_polielectronicos.ipynb` | 5 | Átomos polielectrónicos |
-| `nb09_diatomicas.ipynb` | 4 | Moléculas diatómicas |
+| `nb07_polielectronicos.ipynb` | 4 | Átomos polielectrónicos |
+| `nb09_diatomicas.ipynb` | 5 | Moléculas diatómicas |
 | `nb10_poliatomicas.ipynb` | 4 | Moléculas poliatómicas |
 | `nbP1_practica_ir.ipynb` | 3 | Práctica de IR |
 
