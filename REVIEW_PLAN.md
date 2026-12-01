@@ -695,7 +695,7 @@ las ecuaciones de la energía para el H$_2^+$"* y la nueva `\subsection`
 > 🔵 hechos: híbridos normalizados y comprobación de ortonormalidad y de
 > 109.47°; $x^4-3x^2+1=0$; energía de deslocalización del butadieno
 > (0.472β) y del benceno (2β); HOMO–LUMO y color de los polienos.
-> Figuras: 4/4 (`hibridacion_construccion-sp`, `hibridacion_geometrias`,
+> Figuras: 3/3 (`hibridacion_construccion-sp`, ~~`hibridacion_geometrias`~~ (retirada 2026-12-01),
 > `huckel_niveles_butadieno-benceno` con coeficientes y círculo de Frost,
 > `huckel_homo-lumo_polienos`). 8 págs., 0 overfull.
 >
@@ -977,7 +977,7 @@ quede cerrado y compilando antes de pasar al siguiente.
 | *ya corregido en Overleaf* | *−6* | *−3* | — | — |
 | **Total vigente** | **39** | **83** | **37** | **56** |
 
-**Figuras: 44 construidas y verificadas** (ver §5). Quedan por hacer las de
+**Figuras: 43 construidas y verificadas** (ver §5). Quedan por hacer las de
 `math01`/`math02` y las del tema 8 si se escribe.
 
 **Cobertura:** los 20 documentos del repositorio.
@@ -994,12 +994,12 @@ notebooks/
 ├── qf2figs.py            estilo, paleta, anchuras, save()
 ├── fig_tema01.py … fig_tema10.py, fig_practica_ir.py
 └── README.md             uso, convenios y fragmentos LaTeX listos para pegar
-figs/                     44 PDF vectoriales + PNG de inspección
+figs/                     43 PDF vectoriales + PNG de inspección
 Makefile                  make figuras · make comprobar · make limpiar
 ```
 
 **Reparto:** tema01 5 · tema02 3 · tema03 7 · tema04 4 · tema05 5 · tema06 4 ·
-tema07 5 · tema09 4 · tema10 4 · práctica IR 3.
+tema07 5 · tema09 4 · tema10 3 · práctica IR 3.
 
 **Anchuras** calibradas para `tufte-handout` y **verificadas compilando** los
 tres entornos (`marginfigure` 2.0″, `figure` 4.2″, `figure*` 6.4″).
